@@ -119,6 +119,10 @@
   .sh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ink);border:none;cursor:pointer;text-decoration:none}
   .sh svg{width:17px;height:17px;fill:#fff}
   .sh:hover{background:var(--red)}
+  .support{margin-top:40px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .support p{margin:0}
+  .support a.bmc{display:inline-block;padding:8px 14px;border-radius:999px;background:#ffdd00;color:#111;font-weight:600;text-decoration:none;white-space:nowrap}
+  .support a.bmc:hover{filter:brightness(.95)}
   footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
   @media (max-width:520px){#tab-crono thead{display:none}#tab-crono tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#tab-crono td{display:block;border:none;padding:2px 0}#tab-crono td:first-child{font-weight:700}#tab-crono td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}td.src,.src{white-space:normal}td.src a{display:inline-block;margin:0 0 3px}th,td{padding:8px 4px}table{font-size:14px}.card{padding:12px}h1{font-size:27px}.bar-row{grid-template-columns:70px 1fr}.promise{grid-template-columns:1fr}}
 </style>
@@ -248,6 +252,7 @@
   <p class="note">Metodo: inseriamo solo fatti con una fonte verificabile, privilegiando gli atti ufficiali. Le somme sono calcolate da noi e segnalate come tali. Se trovi un errore o un atto mancante, scrivi a mtempestini@gmail.com o apri una issue su GitHub.</p>
 </section>
 
+<div class="support"><p>Questo osservatorio è fatto nel tempo libero, senza finanziamenti. Se ti è utile, puoi sostenerlo.</p><a class="bmc" id="support-link" href="https://buymeacoffee.com/iltempe" target="_blank" rel="noopener">☕ Offrimi un caffè</a></div>
 <footer>A cura di Matteo Tempestini · <a href="https://github.com/iltempe" target="_blank" rel="noopener">github.com/iltempe</a> · <a href="mailto:mtempestini@gmail.com">mtempestini@gmail.com</a><br>Dati e testi con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>: riusali citando «Osservatorio Sottopasso del Soccorso – Matteo Tempestini». Codice e dati: <a href="https://github.com/iltempe/osservatorio-soccorso" target="_blank" rel="noopener">github.com/iltempe/osservatorio-soccorso</a></footer>
 </div>
 
@@ -384,9 +389,10 @@ const srcList = ids => ids.split(",").map(i=>i.trim()).filter(Boolean).map(i=>`<
 // eventi GoatCounter: condivisioni e dati
 const gcEvent = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path, title, event:true}); } catch(e){} };
 document.addEventListener("click", ev => {
-  const a = ev.target.closest(".sh, #dl a, #dl button");
+  const a = ev.target.closest(".sh, #dl a, #dl button, #support-link");
   if (!a) return;
-  if (a.dataset.net) gcEvent("condividi-"+a.dataset.net, "Condivisione "+a.dataset.net);
+  if (a.id==="support-link") gcEvent("sostieni-caffe", "Offrimi un caffè");
+  else if (a.dataset.net) gcEvent("condividi-"+a.dataset.net, "Condivisione "+a.dataset.net);
   else if (a.id==="sh-copy") gcEvent("condividi-copia-link", "Copia link");
   else if (a.dataset.f) gcEvent("dati-copia-"+a.dataset.f, "Copia "+a.dataset.f);
   else if (a.getAttribute("href")) gcEvent("dati-apri-"+a.getAttribute("href").split("/").pop(), "Apri "+a.getAttribute("href"));

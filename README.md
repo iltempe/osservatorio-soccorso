@@ -12,6 +12,10 @@ Online: https://iltempe.github.io/osservatorio-soccorso/
 
 Il sito è `index.html`, una pagina unica senza dipendenze esterne. `social.png` è l'immagine di anteprima per i social (sorgente in `sorgente/social.html`, icona in `sorgente/icona.svg`).
 
+## Sostieni
+
+Se questo osservatorio ti è utile puoi offrire un caffè all'autore: https://buymeacoffee.com/iltempe
+
 ## Statistiche
 
 Le visite sono contate con [GoatCounter](https://www.goatcounter.com/) (senza cookie, senza dati personali): https://soccorso.goatcounter.com/. Sono registrati come eventi anche i clic su condivisione e download dei dati.

@@ -54,6 +54,10 @@ The full source list is in the [Italian README](README.md#fonti) and in [`dati/f
 
 The generic version of this observatory, with an English template and a Claude skill, is at **[iltempe/osservatorio-civico](https://github.com/iltempe/osservatorio-civico)**.
 
+## Support
+
+If this observatory is useful to you, you can buy the author a coffee: https://buymeacoffee.com/iltempe
+
 ## License
 
 Data, text and site: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: "Osservatorio Sottopasso del Soccorso – Matteo Tempestini", with a link to this repository. Source documents remain the property of their owners.
